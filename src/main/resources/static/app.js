@@ -2,6 +2,7 @@ const API_CATEGORIAS = '/api/categorias';
 const API_FORNECEDORES = '/api/fornecedores';
 const API_PRODUTOS = '/api/produtos';
 const API_VENDAS = '/api/vendas';
+const API_DASHBOARD = '/api/dashboard';
 
 let produtosDisponiveis = [];
 let carrinho = [];
@@ -87,6 +88,43 @@ async function atualizarTudo() {
     await carregarFornecedores();
     await carregarProdutos();
     await carregarVendas();
+    await carregarDashboard();
+}
+
+async function carregarDashboard() {
+    const resposta = await fetch(API_DASHBOARD);
+    const dados = await resposta.json();
+
+    document.getElementById('dash-faturamento').textContent = Number(dados.faturamentoTotal).toFixed(2);
+    document.getElementById('dash-ticket').textContent = Number(dados.ticketMedio).toFixed(2);
+    document.getElementById('dash-valor-estoque').textContent = Number(dados.valorTotalEstoque).toFixed(2);
+    document.getElementById('dash-produtos').textContent = dados.totalProdutos;
+    document.getElementById('dash-alertas').textContent = dados.produtosEstoqueBaixo;
+
+    const tbodyTop = document.getElementById('tabela-top-produtos');
+    tbodyTop.innerHTML = '';
+    if (dados.topProdutos.length === 0) {
+        tbodyTop.innerHTML = '<tr><td colspan="2">Nenhuma venda registrada ainda.</td></tr>';
+    } else {
+        dados.topProdutos.forEach(item => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td>${item.produto}</td><td><strong>${item.quantidadeVendida} un.</strong></td>`;
+            tbodyTop.appendChild(tr);
+        });
+    }
+
+    const tbodyPag = document.getElementById('tabela-pagamentos');
+    tbodyPag.innerHTML = '';
+    const entradasPagamento = Object.entries(dados.faturamentoPorPagamento || {});
+    if (entradasPagamento.length === 0) {
+        tbodyPag.innerHTML = '<tr><td colspan="2">Nenhum recebimento registrado ainda.</td></tr>';
+    } else {
+        entradasPagamento.forEach(([forma, valor]) => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td>${forma}</td><td><strong>R$ ${Number(valor).toFixed(2)}</strong></td>`;
+            tbodyPag.appendChild(tr);
+        });
+    }
 }
 
 async function carregarCategorias() {

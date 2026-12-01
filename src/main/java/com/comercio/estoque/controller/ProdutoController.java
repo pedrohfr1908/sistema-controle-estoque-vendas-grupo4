@@ -2,9 +2,12 @@ package com.comercio.estoque.controller;
 
 import com.comercio.estoque.model.Produto;
 import com.comercio.estoque.service.ProdutoService;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 @RestController
@@ -24,6 +27,15 @@ public class ProdutoController {
     @GetMapping("/alertas")
     public List<Produto> listarAlertas() {
         return service.listarComEstoqueBaixo();
+    }
+
+    @GetMapping("/exportar/csv")
+    public ResponseEntity<byte[]> exportarCsv() {
+        byte[] csvBytes = service.exportarCsv().getBytes(StandardCharsets.UTF_8);
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=relatorio-estoque.csv")
+                .contentType(MediaType.parseMediaType("text/csv; charset=UTF-8"))
+                .body(csvBytes);
     }
 
     @PostMapping

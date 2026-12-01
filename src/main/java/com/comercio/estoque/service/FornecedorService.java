@@ -36,5 +36,6 @@ public class FornecedorService {
     public void inativar(Long id) {
         Fornecedor fornecedor = buscarPorId(id);
         fornecedor.setAtivo(false);
+        repository.sincronizar();
     }
 }

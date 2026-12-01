@@ -61,15 +61,40 @@ public class ProdutoService {
         }
         Produto produto = buscarPorId(id);
         produto.setQuantidadeEstoque(produto.getQuantidadeEstoque() + quantidadeAdicional);
+        repository.sincronizar();
     }
 
     public void baixarEstoqueParaVenda(Long id, int quantidade) {
         Produto produto = buscarPorId(id);
         produto.baixarEstoque(quantidade);
+        repository.sincronizar();
     }
 
     public void inativar(Long id) {
         Produto produto = buscarPorId(id);
         produto.setAtivo(false);
+        repository.sincronizar();
+    }
+
+    public double calcularValorTotalEstoque() {
+        return repository.listarTodos().stream()
+                .mapToDouble(p -> p.getPrecoVenda() * p.getQuantidadeEstoque())
+                .sum();
+    }
+
+    public String exportarCsv() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("ID;Produto;Categoria;Fornecedor;PrecoVenda;QuantidadeEstoque;EstoqueMinimo;Status\n");
+        for (Produto p : repository.listarTodos()) {
+            sb.append(p.getId()).append(";")
+              .append(p.getNome()).append(";")
+              .append(p.getCategoria() != null ? p.getCategoria().getNome() : "-").append(";")
+              .append(p.getFornecedor() != null ? p.getFornecedor().getRazaoSocial() : "-").append(";")
+              .append(String.format("%.2f", p.getPrecoVenda())).append(";")
+              .append(p.getQuantidadeEstoque()).append(";")
+              .append(p.getEstoqueMinimo()).append(";")
+              .append(p.isEstoqueBaixo() ? "ESTOQUE_BAIXO" : "NORMAL").append("\n");
+        }
+        return sb.toString();
     }
 }

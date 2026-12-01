@@ -1,9 +1,12 @@
 package com.comercio.estoque.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Venda extends EntidadeBase {
     private LocalDateTime dataHora = LocalDateTime.now();
     private String formaPagamento;
@@ -39,6 +42,10 @@ public class Venda extends EntidadeBase {
 
     public double getValorTotal() {
         return valorTotal;
+    }
+
+    public void setValorTotal(double valorTotal) {
+        this.valorTotal = valorTotal;
     }
 
     public void adicionarItem(ItemVenda item) {

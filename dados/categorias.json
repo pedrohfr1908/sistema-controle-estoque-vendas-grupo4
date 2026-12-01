@@ -1,0 +1,11 @@
+[ {
+  "id" : 1,
+  "ativo" : true,
+  "nome" : "Bebidas",
+  "descricao" : "Refrigerantes"
+}, {
+  "id" : 2,
+  "ativo" : true,
+  "nome" : "Comidas",
+  "descricao" : "Alimentos gerais"
+} ]

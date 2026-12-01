@@ -2,9 +2,12 @@ package com.comercio.estoque.controller;
 
 import com.comercio.estoque.model.Venda;
 import com.comercio.estoque.service.VendaService;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 
@@ -31,6 +34,15 @@ public class VendaController {
                 "totalVendas", vendas.size(),
                 "faturamentoTotal", service.calcularFaturamentoTotal()
         );
+    }
+
+    @GetMapping("/exportar/csv")
+    public ResponseEntity<byte[]> exportarCsv() {
+        byte[] csvBytes = service.exportarCsv().getBytes(StandardCharsets.UTF_8);
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=relatorio-vendas.csv")
+                .contentType(MediaType.parseMediaType("text/csv; charset=UTF-8"))
+                .body(csvBytes);
     }
 
     @PostMapping

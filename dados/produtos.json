@@ -1,0 +1,85 @@
+[ {
+  "id" : 1,
+  "ativo" : true,
+  "nome" : "Coca-Cola",
+  "precoVenda" : 5.0,
+  "quantidadeEstoque" : 40,
+  "estoqueMinimo" : 20,
+  "categoria" : {
+    "id" : 1,
+    "ativo" : true,
+    "nome" : "Bebidas",
+    "descricao" : "Refrigerantes"
+  },
+  "fornecedor" : {
+    "id" : 1,
+    "ativo" : true,
+    "razaoSocial" : "Distribuidor A",
+    "cnpj" : "11.111.111/1111-11",
+    "telefone" : "(34)99999-9999"
+  },
+  "estoqueBaixo" : false
+}, {
+  "id" : 2,
+  "ativo" : true,
+  "nome" : "Água",
+  "precoVenda" : 2.0,
+  "quantidadeEstoque" : 97,
+  "estoqueMinimo" : 50,
+  "categoria" : {
+    "id" : 1,
+    "ativo" : true,
+    "nome" : "Bebidas",
+    "descricao" : "Refrigerantes"
+  },
+  "fornecedor" : {
+    "id" : 1,
+    "ativo" : true,
+    "razaoSocial" : "Distribuidor A",
+    "cnpj" : "11.111.111/1111-11",
+    "telefone" : "(34)99999-9999"
+  },
+  "estoqueBaixo" : false
+}, {
+  "id" : 3,
+  "ativo" : true,
+  "nome" : "Arroz",
+  "precoVenda" : 10.0,
+  "quantidadeEstoque" : 97,
+  "estoqueMinimo" : 30,
+  "categoria" : {
+    "id" : 2,
+    "ativo" : true,
+    "nome" : "Comidas",
+    "descricao" : "Alimentos gerais"
+  },
+  "fornecedor" : {
+    "id" : 2,
+    "ativo" : true,
+    "razaoSocial" : "Distribuidor B",
+    "cnpj" : "22.222.222/2222-22",
+    "telefone" : "(34)99999-9999"
+  },
+  "estoqueBaixo" : false
+}, {
+  "id" : 4,
+  "ativo" : true,
+  "nome" : "Salgado",
+  "precoVenda" : 5.0,
+  "quantidadeEstoque" : 24,
+  "estoqueMinimo" : 10,
+  "categoria" : {
+    "id" : 2,
+    "ativo" : true,
+    "nome" : "Comidas",
+    "descricao" : "Alimentos gerais"
+  },
+  "fornecedor" : {
+    "id" : 2,
+    "ativo" : true,
+    "razaoSocial" : "Distribuidor B",
+    "cnpj" : "22.222.222/2222-22",
+    "telefone" : "(34)99999-9999"
+  },
+  "estoqueBaixo" : false
+} ]

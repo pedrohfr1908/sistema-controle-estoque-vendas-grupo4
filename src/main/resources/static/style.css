@@ -47,7 +47,7 @@ nav {
 }
 
 main {
-    max-width: 1050px;
+    max-width: 1120px;
     margin: 2rem auto;
     padding: 0 1rem;
 }
@@ -68,9 +68,39 @@ main {
     box-shadow: 0 2px 6px rgba(0,0,0,0.08);
 }
 
+.secao-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.secao-header h2 {
+    margin-bottom: 0;
+}
+
 h2 {
     margin-bottom: 1rem;
     font-size: 1.2rem;
+}
+
+h3 {
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+    color: #1e293b;
+}
+
+.export-buttons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+a.btn-acao {
+    text-decoration: none;
+    display: inline-block;
 }
 
 form {
@@ -98,7 +128,7 @@ button[type="submit"], .btn-finalizar {
     background: #16a34a;
     color: #fff;
     border: none;
-    padding: 0.65rem 1.25rem;
+    padding: 0.6rem 1.2rem;
     border-radius: 4px;
     cursor: pointer;
     font-weight: bold;
@@ -209,4 +239,22 @@ th, td {
 .resumo-box strong {
     font-size: 1.35rem;
     color: #0f172a;
+}
+
+.texto-alerta {
+    color: #dc2626;
+}
+
+.dash-detalhes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.dash-panel {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 1rem;
 }

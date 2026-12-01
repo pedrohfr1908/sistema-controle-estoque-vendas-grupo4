@@ -33,5 +33,6 @@ public class CategoriaService {
     public void inativar(Long id) {
         Categoria categoria = buscarPorId(id);
         categoria.setAtivo(false);
+        repository.sincronizar();
     }
 }

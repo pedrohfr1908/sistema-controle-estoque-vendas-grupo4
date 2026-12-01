@@ -1,5 +1,8 @@
 package com.comercio.estoque.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class ItemVenda {
     private Produto produto;
     private int quantidade;
